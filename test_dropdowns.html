@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dropdown Test</title>
+</head>
+<body>
+    <h1>Domain/Subdomain Dropdown Test</h1>
+    
+    <label for="domainSelect">Select Domain:</label>
+    <select id="domainSelect">
+        <option value="">Choose a domain...</option>
+    </select>
+    
+    <br><br>
+    
+    <label for="subdomainSelect">Select Subdomain:</label>
+    <select id="subdomainSelect">
+        <option value="">First select a domain...</option>
+    </select>
+    
+    <br><br>
+    
+    <div id="output"></div>
+    
+    <script>
+        // Copy the exact domain-subdomain mapping from app.js
+        const domainSubdomains = {
+            "Technology": {
+                "Artificial Intelligence": ["Machine Learning", "Natural Language Processing", "Computer Vision", "AI Ethics", "Automation"],
+                "Software Development": ["Frontend Development", "Backend Development", "Mobile Development", "DevOps", "Cloud Computing"],
+                "Cybersecurity": ["Network Security", "Data Protection", "Ethical Hacking", "Compliance", "Risk Management"],
+                "Data Science": ["Analytics", "Big Data", "Data Visualization", "Statistics", "Business Intelligence"]
+            },
+            "Business": {
+                "Entrepreneurship": ["Startups", "Innovation", "Business Strategy", "Funding", "Growth Hacking"],
+                "Marketing": ["Digital Marketing", "Content Marketing", "SEO", "Social Media", "Brand Management"],
+                "Leadership": ["Team Management", "Executive Coaching", "Organizational Development", "Change Management", "Strategic Planning"],
+                "Finance": ["Investment", "Financial Planning", "Cryptocurrency", "Economics", "Corporate Finance"]
+            },
+            "Career": {
+                "Professional Development": ["Skill Building", "Certifications", "Career Transitions", "Networking", "Personal Branding"],
+                "Job Search": ["Interview Tips", "Resume Writing", "LinkedIn Optimization", "Salary Negotiation", "Remote Work"],
+                "Industry Insights": ["Market Trends", "Industry News", "Career Opportunities", "Workplace Culture", "Future of Work"],
+                "Education": ["Online Learning", "Professional Courses", "Mentorship", "Conferences", "Workshops"]
+            }
+        };
+        
+        const domainSelect = document.getElementById('domainSelect');
+        const subdomainSelect = document.getElementById('subdomainSelect');
+        const output = document.getElementById('output');
+        
+        // Populate domain dropdown
+        Object.keys(domainSubdomains).forEach(domain => {
+            const option = document.createElement('option');
+            option.value = domain;
+            option.textContent = domain;
+            domainSelect.appendChild(option);
+        });
+        
+        // Handle domain change
+        function handleDomainChange(domain) {
+            output.innerHTML = `<strong>Selected Domain:</strong> ${domain}`;
+            
+            // Clear subdomain dropdown
+            subdomainSelect.innerHTML = '<option value="">Choose a subdomain...</option>';
+            
+            if (domain && domainSubdomains[domain]) {
+                // Populate subdomains
+                Object.keys(domainSubdomains[domain]).forEach(subdomain => {
+                    const option = document.createElement('option');
+                    option.value = subdomain;
+                    option.textContent = subdomain;
+                    subdomainSelect.appendChild(option);
+                });
+                
+                output.innerHTML += `<br><strong>Available Subdomains:</strong> ${Object.keys(domainSubdomains[domain]).join(', ')}`;
+            }
+        }
+        
+        // Handle subdomain change
+        function handleSubdomainChange(subdomain) {
+            const domain = domainSelect.value;
+            if (domain && subdomain && domainSubdomains[domain] && domainSubdomains[domain][subdomain]) {
+                const topics = domainSubdomains[domain][subdomain];
+                output.innerHTML += `<br><strong>Selected Subdomain:</strong> ${subdomain}<br><strong>Available Topics:</strong> ${topics.join(', ')}`;
+            }
+        }
+        
+        // Add event listeners
+        domainSelect.addEventListener('change', (e) => {
+            handleDomainChange(e.target.value);
+        });
+        
+        subdomainSelect.addEventListener('change', (e) => {
+            handleSubdomainChange(e.target.value);
+        });
+    </script>
+</body>
+</html>

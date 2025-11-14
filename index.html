@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkedIn Poster - AI-Powered Social Media Manager</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .toggle-switch {
+            width: 60px;
+            height: 30px;
+            background: #ccc;
+            border-radius: 15px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .toggle-switch.active {
+            background: #4CAF50;
+        }
+        .toggle-switch .slider {
+            width: 26px;
+            height: 26px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .toggle-switch.active .slider {
+            transform: translateX(30px);
+        }
+        .post-content {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body class="min-h-screen gradient-bg">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-white mb-2">
+                <i class="fab fa-linkedin text-blue-400"></i>
+                LinkedIn Poster
+            </h1>
+            <p class="text-gray-200">AI-Powered Social Media Content Generator</p>
+        </div>
+
+        <!-- Main Content -->
+        <div class="max-w-4xl mx-auto">
+            <!-- User Status Card -->
+            <div class="glass rounded-lg p-6 mb-6 text-white">
+                <div class="flex items-center justify-between">
+                    <div id="userStatus" class="flex items-center">
+                        <div class="w-4 h-4 bg-red-500 rounded-full mr-3"></div>
+                        <span>Not Connected</span>
+                    </div>
+                    <button id="connectBtn" class="bg-blue-600 hover:bg-blue-700 px-6 py-2 rounded-lg transition-colors">
+                        <i class="fab fa-linkedin mr-2"></i>
+                        Connect LinkedIn
+                    </button>
+                </div>
+            </div>
+
+            <!-- Main Form -->
+            <div class="glass rounded-lg p-8">
+                <!-- Phone Number Input -->
+                <div class="mb-6">
+                    <label class="block text-white text-sm font-medium mb-2">
+                        <i class="fas fa-phone mr-2"></i>
+                        Phone Number (with country code)
+                    </label>
+                    <input 
+                        type="tel" 
+                        id="phoneNumber" 
+                        placeholder="+1234567890"
+                        class="w-full px-4 py-3 bg-white bg-opacity-20 border border-white border-opacity-30 rounded-lg text-white placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                    />
+                </div>
+
+                <!-- WhatsApp Toggle -->
+                <div class="mb-6">
+                    <div class="flex items-center justify-between">
+                        <div class="text-white">
+                            <span class="text-sm font-medium">
+                                <i class="fab fa-whatsapp text-green-400 mr-2"></i>
+                                Send WhatsApp Updates
+                            </span>
+                            <p class="text-xs text-gray-300 mt-1">Get notified on WhatsApp when posts are published</p>
+                        </div>
+                        <div id="whatsappToggle" class="toggle-switch">
+                            <div class="slider"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Domain Selection -->
+                <div class="mb-6">
+                    <label class="block text-white text-sm font-medium mb-2">
+                        <i class="fas fa-tags mr-2"></i>
+                        Post related to
+                    </label>
+                    <select 
+                        id="domainSelect" 
+                        class="w-full px-4 py-3 bg-white bg-opacity-20 border border-white border-opacity-30 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-400"
+                    >
+                        <option value="" class="text-gray-800">Select a domain</option>
+                        <option value="finance" class="text-gray-800">Finance</option>
+                        <option value="technology" class="text-gray-800">Technology</option>
+                        <option value="education" class="text-gray-800">Education</option>
+                        <option value="business" class="text-gray-800">Business</option>
+                        <option value="marketing" class="text-gray-800">Marketing</option>
+                        <option value="healthcare" class="text-gray-800">Healthcare</option>
+                    </select>
+                </div>
+
+                <!-- Sub-domain Selection -->
+                <div id="subdomainSection" class="mb-6 hidden">
+                    <label class="block text-white text-sm font-medium mb-2">
+                        <i class="fas fa-layer-group mr-2"></i>
+                        Specific area
+                    </label>
+                    <select 
+                        id="subdomainSelect" 
+                        class="w-full px-4 py-3 bg-white bg-opacity-20 border border-white border-opacity-30 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-400"
+                    >
+                        <option value="" class="text-gray-800">Select specific area</option>
+                    </select>
+                </div>
+
+                <!-- Post Generation Section -->
+                <div class="mb-6">
+                    <label class="block text-white text-sm font-medium mb-2">
+                        <i class="fas fa-magic mr-2"></i>
+                        What would you like to post about?
+                    </label>
+                    <textarea 
+                        id="postPrompt" 
+                        rows="3"
+                        placeholder="e.g., latest trends, market analysis, best practices, innovations..."
+                        class="w-full px-4 py-3 bg-white bg-opacity-20 border border-white border-opacity-30 rounded-lg text-white placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400 resize-none"
+                    ></textarea>
+                </div>
+
+                <!-- Generate & Post Button -->
+                <button id="generateBtn" class="w-full bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-medium py-3 px-6 rounded-lg transition-all duration-300 transform hover:scale-105 mb-6">
+                    <i class="fas fa-magic mr-2"></i>
+                    <span id="generateBtnText">Generate & Post via N8N</span>
+                </button>
+                
+                <div class="text-center text-white text-sm mb-4">
+                    <i class="fas fa-info-circle mr-1"></i>
+                    This will generate content using AI and automatically post to LinkedIn via N8N workflow
+                </div>
+
+                <!-- Generated Post Preview -->
+                <div id="postPreview" class="hidden mb-6">
+                    <h3 class="text-white text-lg font-medium mb-3">
+                        <i class="fas fa-eye mr-2"></i>
+                        Generated Post Preview
+                    </h3>
+                    <div class="bg-white bg-opacity-20 rounded-lg p-4 border border-white border-opacity-30">
+                        <div id="postContent" class="post-content text-white whitespace-pre-wrap"></div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div id="actionButtons" class="hidden flex gap-4">
+                    <button id="publishBtn" class="flex-1 bg-green-600 hover:bg-green-700 text-white font-medium py-3 px-6 rounded-lg transition-colors">
+                        <i class="fas fa-share mr-2"></i>
+                        Publish to LinkedIn
+                    </button>
+                    <button id="regenerateBtn" class="px-6 py-3 bg-gray-600 hover:bg-gray-700 text-white rounded-lg transition-colors">
+                        <i class="fas fa-redo mr-2"></i>
+                        Regenerate
+                    </button>
+                </div>
+            </div>
+
+            <!-- Success Message -->
+            <div id="successMessage" class="hidden glass rounded-lg p-6 mt-6 text-center">
+                <div class="text-green-400 text-5xl mb-4">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h3 class="text-white text-xl font-medium mb-2">Post Generated & Published Successfully! 🎉</h3>
+                <p class="text-gray-300 mb-2">Your AI-generated content has been posted to LinkedIn via N8N workflow</p>
+                <p class="text-yellow-300 text-sm mb-4">
+                    <i class="fab fa-whatsapp mr-1"></i>
+                    WhatsApp notification with full content will be sent shortly
+                </p>
+                <a id="viewPostBtn" href="#" target="_blank" class="inline-block bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg transition-colors">
+                    <i class="fas fa-external-link-alt mr-2"></i>
+                    View Post on LinkedIn
+                </a>
+            </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="fixed top-4 right-4 bg-gray-800 text-white px-6 py-3 rounded-lg shadow-lg transform translate-x-full transition-transform duration-300 z-50">
+            <div id="toastMessage"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
